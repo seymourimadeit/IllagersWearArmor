@@ -24,8 +24,9 @@ jobs:
           gradle-version: 7.4.2
 
       - name: mc-publish
-        uses: Kir-Antipov/mc-publish@v3.3.0
+        uses: Kir-Antipov/mc-publish@v3.3
         with:
+          environment: client | server
           modrinth-id: xXNP32XJ
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           curseforge-id: 407488
