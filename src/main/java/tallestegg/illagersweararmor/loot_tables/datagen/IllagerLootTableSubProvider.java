@@ -50,10 +50,10 @@ public class IllagerLootTableSubProvider implements LootTableSubProvider {
     public void createIllagerGatheringLootTable() {
         Identifier lootTablePath = Identifier.fromNamespaceAndPath(IllagersWearArmor.MODID, "entities/illager");
         ResourceKey<LootTable> table = ResourceKey.create(Registries.LOOT_TABLE, lootTablePath);
-        LootPool.Builder lootPoolBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1));
+        LootPool.Builder lootPoolBuilder = LootPool.lootPool();
         for (Triplet<String, Float, Integer> entry : sets) {
             ResourceKey<LootTable> nestedTable = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(IllagersWearArmor.MODID, "entities/armor_set/" + entry.getA()));
-            lootPoolBuilder.add(NestedLootTable.lootTableReference(output.lookup(Registries.LOOT_TABLE).getOrThrow(nestedTable)).when(LootItemRandomChanceCondition.randomChance(entry.getB())));
+            lootPoolBuilder.add(NestedLootTable.lootTableReference(output.lookup(Registries.LOOT_TABLE).getOrThrow(nestedTable)).when(LootItemRandomChanceCondition.randomChance(entry.getB()))).setRolls(ContextIntProviders.exactly(1));
         }
         lootPoolBuilder.build();
         this.output.accept(table, new LootTable.Builder().withPool(lootPoolBuilder));
@@ -62,13 +62,13 @@ public class IllagerLootTableSubProvider implements LootTableSubProvider {
     public void createIllagerGatheringLootTableRaid() {
         Identifier lootTablePath = Identifier.fromNamespaceAndPath(IllagersWearArmor.MODID, "entities/illager_raid");
         ResourceKey<LootTable> table = ResourceKey.create(Registries.LOOT_TABLE, lootTablePath);
-        LootPool.Builder lootPoolBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1));
+        LootPool.Builder lootPoolBuilder = LootPool.lootPool();
         for (Triplet<String, Float, Integer> entry : sets) {
             ResourceKey<LootTable> nestedTable = ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(IllagersWearArmor.MODID, "entities/armor_set/raid_armor_sets/" + entry.getA() + "_raid"));
-            lootPoolBuilder.add(NestedLootTable.lootTableReference(output.lookup(Registries.LOOT_TABLE).getOrThrow(nestedTable)).when(RaidWaveCondition.wave(entry.getC())));
+            lootPoolBuilder.add(NestedLootTable.lootTableReference(output.lookup(Registries.LOOT_TABLE).getOrThrow(nestedTable)).when(RaidWaveCondition.wave(entry.getC()))).setRolls(ContextIntProviders.exactly(1));
         }
         for (int i = 3; i > 0; i--) {
-            lootPoolBuilder.add(NestedLootTable.lootTableReference(output.lookup(Registries.LOOT_TABLE).getOrThrow(ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(IllagersWearArmor.MODID, "entities/armor_set/raid_armor_sets/diamond_raid")))).when(LootItemRandomChanceCondition.randomChance(5 + i)));
+            lootPoolBuilder.add(NestedLootTable.lootTableReference(output.lookup(Registries.LOOT_TABLE).getOrThrow(ResourceKey.create(Registries.LOOT_TABLE, Identifier.fromNamespaceAndPath(IllagersWearArmor.MODID, "entities/armor_set/raid_armor_sets/diamond_raid")))).when(LootItemRandomChanceCondition.randomChance(5 + i))).setRolls(ContextIntProviders.exactly(1));
         }
         lootPoolBuilder.build();
         this.output.accept(table, new LootTable.Builder().withPool(lootPoolBuilder));
@@ -87,7 +87,6 @@ public class IllagerLootTableSubProvider implements LootTableSubProvider {
 
     public LootTable.Builder buildArmorLootTable(String setName, boolean addTrim, float chance) {
         LootTable.Builder builder = LootTable.lootTable();
-        LootPool.Builder lootPoolBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1));
         List<Pair<String, EquipmentSlot>> equipment = List.of(Pair.of("_helmet", EquipmentSlot.HEAD), Pair.of("_chestplate", EquipmentSlot.CHEST), Pair.of("_leggings", EquipmentSlot.LEGS), Pair.of("_boots", EquipmentSlot.FEET));
         HolderGetter<TrimPattern> trimPatterns = this.output.lookup(Registries.TRIM_PATTERN);
         HolderGetter<TrimMaterial> trimMaterial = this.output.lookup(Registries.TRIM_MATERIAL);
@@ -96,14 +95,15 @@ public class IllagerLootTableSubProvider implements LootTableSubProvider {
                 String itemName = BuiltInRegistries.ITEM.getKey(item).getPath();
                 if (setName.concat(equipmentName.first).equals(itemName)) {
                     UniformContainerBase.Builder<?> lootItem = lootItem(item).when(LootItemRandomChanceCondition.randomChance(chance)).apply(ArmorSlotFunction.armorSlotFunction(equipmentName.second));
+                    LootPool.Builder lootPoolBuilder = LootPool.lootPool().setRolls(ContextIntProviders.exactly(1));
                     if (addTrim)
                         lootItem.apply(SetComponentsFunction.setComponent(DataComponents.TRIM, new ArmorTrim(trimMaterial.getOrThrow(TrimMaterials.EMERALD), trimPatterns.getOrThrow(TrimPatterns.SENTRY))));
                     lootPoolBuilder.add(lootItem);
+                    builder.withPool(lootPoolBuilder);
                 }
             }
         }
-        lootPoolBuilder.build();
-        return builder.withPool(lootPoolBuilder);
+        return builder;
     }
 
     public UniformContainerBase.Builder<?> lootItem(Item item) {

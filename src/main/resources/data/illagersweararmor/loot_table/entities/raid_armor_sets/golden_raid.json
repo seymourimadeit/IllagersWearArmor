@@ -7,7 +7,7 @@
           "type": "minecraft:item",
           "condition": {
             "type": "minecraft:random_chance",
-            "chance": 0.33
+            "chance": 0.5
           },
           "modifier": [
             {
@@ -25,12 +25,17 @@
             }
           ],
           "name": "minecraft:golden_helmet"
-        },
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
         {
           "type": "minecraft:item",
           "condition": {
             "type": "minecraft:random_chance",
-            "chance": 0.33
+            "chance": 0.5
           },
           "modifier": [
             {
@@ -48,12 +53,17 @@
             }
           ],
           "name": "minecraft:golden_chestplate"
-        },
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
         {
           "type": "minecraft:item",
           "condition": {
             "type": "minecraft:random_chance",
-            "chance": 0.33
+            "chance": 0.5
           },
           "modifier": [
             {
@@ -71,12 +81,17 @@
             }
           ],
           "name": "minecraft:golden_leggings"
-        },
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
         {
           "type": "minecraft:item",
           "condition": {
             "type": "minecraft:random_chance",
-            "chance": 0.33
+            "chance": 0.5
           },
           "modifier": [
             {
@@ -99,5 +114,5 @@
       "rolls": 1
     }
   ],
-  "random_sequence": "illagersweararmor:entities/armor_sets/golden"
+  "random_sequence": "illagersweararmor:entities/armor_sets/raid_armor_sets/golden_raid"
 }

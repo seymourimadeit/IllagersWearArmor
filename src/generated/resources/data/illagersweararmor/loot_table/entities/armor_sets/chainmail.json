@@ -14,7 +14,12 @@
             "slot": "head"
           },
           "name": "minecraft:chainmail_helmet"
-        },
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
         {
           "type": "minecraft:item",
           "condition": {
@@ -26,7 +31,12 @@
             "slot": "chest"
           },
           "name": "minecraft:chainmail_chestplate"
-        },
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
         {
           "type": "minecraft:item",
           "condition": {
@@ -38,7 +48,12 @@
             "slot": "legs"
           },
           "name": "minecraft:chainmail_leggings"
-        },
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
         {
           "type": "minecraft:item",
           "condition": {
