@@ -38,7 +38,7 @@ jobs:
           version-type: release
           loaders: neoforge
           environment: client | server
-          game-versions: 26.2.0
+          game-versions: 26.4.1
           java: 25
           name: ""
           changelog-file: changelog-1.21.*
